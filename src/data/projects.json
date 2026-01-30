@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "home-systems",
+    "title": "Home Systems",
+    "goal": "Make the house run like a well-oiled machine.",
+    "budget": 1200,
+    "phase": "Building",
+    "started": "2026-01-01",
+    "description": "Appliance fixes, plumbing, electrical diagnostics, upgrades, and preventative maintenance."
+  },
+  {
+    "slug": "vehicle-lab",
+    "title": "Vehicle Lab",
+    "goal": "Document every mod, repair, and lesson (so I stop learning the hard way).",
+    "budget": 2500,
+    "phase": "Buying",
+    "started": "2026-01-10",
+    "description": "Tesla/van projects, tools, parts, and road-tested procedures."
+  }
+]

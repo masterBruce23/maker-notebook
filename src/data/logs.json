@@ -1,0 +1,91 @@
+[
+  {
+    "slug": "no-heat-dryer-element",
+    "title": "Dryer No-Heat: Heating Element Diagnosis & Swap",
+    "date": "2026-01-20",
+    "category": "Appliance",
+    "system": "Home",
+    "difficulty": "Medium",
+    "status": "Fixed",
+    "symptom": "Dryer tumbles but clothes stay cold. No heat at all.",
+    "device": "Electric Dryer (generic)",
+    "minutes": 55,
+    "cost": 38,
+    "tools": ["Multimeter", "Nut driver set", "Needle-nose pliers"],
+    "parts": [
+      { "name": "Heating element", "partNumber": "Model-specific", "source": "Local parts store", "cost": 38 }
+    ],
+    "safety": ["Unplug dryer / kill breaker", "Verify 0V before touching terminals"],
+    "steps": [
+      "Kill power and pull dryer away from wall.",
+      "Remove rear panel to access heater housing.",
+      "Continuity test the element + thermal fuse.",
+      "Replace failed component(s).",
+      "Reassemble and run a timed heat cycle to confirm."
+    ],
+    "diagnostics": {
+      "checks": ["Verified drum motor runs normally", "Checked thermal fuse continuity", "Checked element continuity"],
+      "readings": ["Element open (no continuity)"],
+      "ruledOut": ["Door switch issue", "Timer not advancing"]
+    },
+    "rootCause": "Heating element open circuit.",
+    "fixSummary": "Replaced heating element and confirmed restored heat.",
+    "lessons": ["Always test before replacing", "Take a photo of wiring before pulling spades"],
+    "projectSlugs": ["home-systems"]
+  },
+  {
+    "slug": "wifi-no-internet-arris",
+    "title": "Wi-Fi Connected but No Internet: Router/Modem Quick Triage",
+    "date": "2026-01-26",
+    "category": "Diagnostics",
+    "system": "Home",
+    "difficulty": "Easy",
+    "status": "Monitoring",
+    "symptom": "Devices connect to Wi-Fi but browsers show errors / no internet.",
+    "device": "Arris modem/router",
+    "minutes": 25,
+    "cost": 0,
+    "tools": ["Ethernet cable", "Phone hotspot (for testing)"],
+    "parts": [],
+    "safety": ["None — low risk"],
+    "steps": [
+      "Power-cycle modem/router (proper order: modem → router).",
+      "Test internet via Ethernet directly into modem/router.",
+      "Check ISP outage status + account status.",
+      "Confirm DNS behavior by testing alternate DNS.",
+      "If recurring, replace cable/port or request ISP line check."
+    ],
+    "diagnostics": {
+      "checks": ["Confirmed other Wi-Fi works", "Isolated issue to ISP/router path"],
+      "ruledOut": ["Single-device issue", "Browser-only issue"]
+    },
+    "fixSummary": "Temporary restoration after restart; monitoring for recurrence.",
+    "lessons": ["Ethernet test saves time", "If multiple devices fail: it’s rarely your phone’s fault"],
+    "projectSlugs": ["home-systems"]
+  },
+  {
+    "slug": "tesla-spare-tire-plan",
+    "title": "Tesla Model 3 Spare Strategy (Not a Fix, a Plan)",
+    "date": "2026-01-17",
+    "category": "Vehicle",
+    "system": "Vehicle",
+    "difficulty": "Easy",
+    "status": "Workaround",
+    "symptom": "No factory spare — planning for flats without panic.",
+    "device": "Tesla Model 3",
+    "minutes": 35,
+    "cost": 0,
+    "tools": ["Notes app", "Tape measure"],
+    "parts": [],
+    "safety": ["Use jack points only"],
+    "steps": [
+      "Confirm wheel size and trunk space constraints.",
+      "Pick option: compact spare kit vs plug kit + compressor.",
+      "Add a roadside checklist and store it with tools."
+    ],
+    "diagnostics": { "checks": ["Verified model/wheel info"], "ruledOut": [] },
+    "fixSummary": "Decided on a staged kit approach (plug kit + compressor first).",
+    "lessons": ["Prepared beats stressed", "A plan is a tool too"],
+    "projectSlugs": ["vehicle-lab"]
+  }
+]

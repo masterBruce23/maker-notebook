@@ -1,26 +1,186 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b0d12;
+  --panel: #121624;
+  --text: #e9edf7;
+  --muted: #a7b0c2;
+  --line: rgba(255,255,255,0.08);
+  --accent: #7c5cff;
+  --good: #2ecc71;
+  --warn: #f1c40f;
+  --bad: #ff4d4d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* { box-sizing: border-box; }
+html, body { padding: 0; margin: 0; background: var(--bg); color: var(--text); }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; }
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 18px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.nav {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(11,13,18,0.75);
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.navInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.brandDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 18px rgba(124,92,255,0.7);
+}
+
+.navLinks {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.navLinks a:hover { color: var(--text); }
+
+.hero {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(124,92,255,0.20), rgba(18,22,36,0.85));
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 10px 0 0 0;
+  max-width: 70ch;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.card h3 { margin: 0 0 8px 0; }
+.card p { margin: 0; color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+
+.col-12 { grid-column: span 12; }
+.col-8  { grid-column: span 8; }
+.col-6  { grid-column: span 6; }
+.col-4  { grid-column: span 4; }
+.col-3  { grid-column: span 3; }
+
+@media (max-width: 900px) {
+  .col-8, .col-6, .col-4, .col-3 { grid-column: span 12; }
+}
+
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+.badge {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.02);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.badge.good { color: var(--good); border-color: rgba(46,204,113,0.25); }
+.badge.warn { color: var(--warn); border-color: rgba(241,196,15,0.25); }
+.badge.bad  { color: var(--bad);  border-color: rgba(255,77,77,0.25); }
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi .label { color: var(--muted); font-weight: 700; font-size: 12px; letter-spacing: 0.2px; }
+.kpi .value { font-weight: 900; font-size: 18px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.toolbar input, .toolbar select {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 10px;
+  border-radius: 12px;
+  outline: none;
+}
+
+.toolbar input::placeholder { color: rgba(167,176,194,0.7); }
+
+.toolbar button {
+  background: var(--accent);
+  border: none;
+  color: #0b0d12;
+  font-weight: 900;
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.toolbar button:hover { filter: brightness(1.05); }
+
+.hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 14px 0;
+}
+
+.muted { color: var(--muted); }
+
+.footer {
+  color: var(--muted);
+  padding: 18px 0 30px 0;
+  text-align: center;
+  font-weight: 600;
 }
